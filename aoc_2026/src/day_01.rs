@@ -1,33 +1,33 @@
+use std::collections::HashMap;
+
 use common::{Answer, solution};
 use itertools::Itertools;
 
 solution!("Dusty Shed", 1);
 
 fn part_a(input: &str) -> Answer {
-    input
-        .lines()
-        .map(|x| x.parse::<u64>().unwrap())
-        .counts()
+    counts(input)
         .iter()
-        .sorted_by_key(|a| *a.1)
+        .sorted_by_key(|(_, count)| *count)
         .rev()
         .take(3)
-        .map(|a| *a.0)
+        .map(|(value, _)| *value)
         .product::<u64>()
         .into()
 }
 
 fn part_b(input: &str) -> Answer {
-    input
-        .lines()
-        .map(|x| x.parse::<u64>().unwrap())
-        .counts()
+    counts(input)
         .iter()
-        .sorted_by_key(|a| *a.1)
+        .sorted_by_key(|(_, count)| *count)
         .take(3)
-        .map(|a| *a.0)
+        .map(|(value, _)| *value)
         .product::<u64>()
         .into()
+}
+
+fn counts(input: &str) -> HashMap<u64, usize> {
+    input.lines().map(|x| x.parse::<u64>().unwrap()).counts()
 }
 
 #[cfg(test)]
@@ -65,6 +65,6 @@ mod test {
 
     #[test]
     fn part_b() {
-        assert_eq!(super::part_b(CASE), ().into());
+        assert_eq!(super::part_b(CASE), 193050.into());
     }
 }

@@ -3,6 +3,11 @@
 My Rusty solutions to [Advent Of Code](https://adventofcode.com)!
 Thank you to [Eric Wastl](http://was.tl) for running this incredible yearly event!
 
+## [2026](https://adventofcode.com/2026) [![aoc_2026](https://github.com/connorslade/advent-of-code/actions/workflows/aoc_2026.yml/badge.svg)](https://github.com/connorslade/advent-of-code/actions/workflows/aoc_2026.yml)
+- [Day 01: Dusty Shed](aoc_2026/src/day_01.rs)
+<!-- MARKER -->
+
+
 ## [2025](https://adventofcode.com/2025) [![aoc_2025](https://github.com/connorslade/advent-of-code/actions/workflows/aoc_2025.yml/badge.svg)](https://github.com/connorslade/advent-of-code/actions/workflows/aoc_2025.yml)
 
 - [Day 01: Secret Entrance](aoc_2025/src/day_01.rs)
@@ -17,7 +22,6 @@ Thank you to [Eric Wastl](http://was.tl) for running this incredible yearly even
 - [Day 10: Factory](aoc_2025/src/day_10.rs)
 - [Day 11: Reactor](aoc_2025/src/day_11.rs)
 - [Day 12: Christmas Tree Farm](aoc_2025/src/day_12.rs)
-<!-- MARKER -->
 
 ## [2024](https://adventofcode.com/2024) [![aoc_2024](https://github.com/connorslade/advent-of-code/actions/workflows/aoc_2024.yml/badge.svg)](https://github.com/connorslade/advent-of-code/actions/workflows/aoc_2024.yml)
 
