@@ -25,6 +25,9 @@ fn get_year(year: u16) -> &'static [Solution] {
         2023 => aoc_2023::SOLUTIONS,
         2024 => aoc_2024::SOLUTIONS,
         2025 => aoc_2025::SOLUTIONS,
+        2026 => aoc_2026::SOLUTIONS,
         _ => &[],
     }
 }
+
+// cargo test -p aoc_2026 day_01::part_a -- --nocapture

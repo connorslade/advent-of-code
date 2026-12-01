@@ -14,6 +14,7 @@ members = [
     "aoc_2023",
     "aoc_2024",
     "aoc_2025",
+    "aoc_2026",
 ]
 
 [dependencies]
@@ -23,6 +24,7 @@ aoc_2022 = { path = "aoc_2022" }
 aoc_2023 = { path = "aoc_2023" }
 aoc_2024 = { path = "aoc_2024" }
 aoc_2025 = { path = "aoc_2025" }
+aoc_2026 = { path = "aoc_2026" }
 
 clap = { version = "4.0.29", features = ["derive"] }
 chrono = "0.4.31"
