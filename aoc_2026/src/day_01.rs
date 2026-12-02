@@ -1,33 +1,28 @@
-use std::collections::HashMap;
-
 use common::{Answer, solution};
 use itertools::Itertools;
 
 solution!("Dusty Shed", 1);
 
 fn part_a(input: &str) -> Answer {
-    counts(input)
-        .iter()
-        .sorted_by_key(|(_, count)| *count)
-        .rev()
-        .take(3)
-        .map(|(value, _)| *value)
+    (counts(input).rev().take(3))
+        .map(|(value, _)| value)
         .product::<u64>()
         .into()
 }
 
 fn part_b(input: &str) -> Answer {
-    counts(input)
-        .iter()
-        .sorted_by_key(|(_, count)| *count)
-        .take(3)
-        .map(|(value, _)| *value)
+    (counts(input).take(3))
+        .map(|(value, _)| value)
         .product::<u64>()
         .into()
 }
 
-fn counts(input: &str) -> HashMap<u64, usize> {
-    input.lines().map(|x| x.parse::<u64>().unwrap()).counts()
+fn counts(input: &str) -> impl DoubleEndedIterator<Item = (u64, usize)> {
+    (input.lines())
+        .map(|x| x.parse::<u64>().unwrap())
+        .counts()
+        .into_iter()
+        .sorted_by_key(|(_, count)| *count)
 }
 
 #[cfg(test)]
