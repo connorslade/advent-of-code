@@ -5,6 +5,8 @@ Thank you to [Eric Wastl](http://was.tl) for running this incredible yearly even
 
 ## [2026](https://adventofcode.com/2026) [![aoc_2026](https://github.com/connorslade/advent-of-code/actions/workflows/aoc_2026.yml/badge.svg)](https://github.com/connorslade/advent-of-code/actions/workflows/aoc_2026.yml)
 - [Day 01: Dusty Shed](aoc_2026/src/day_01.rs)
+- [Day 02: Fulminating Farmland](aoc_2026/src/day_02.rs)
+- [Day 03: Foggy Forest](aoc_2026/src/day_03.rs)
 <!-- MARKER -->
 
 
