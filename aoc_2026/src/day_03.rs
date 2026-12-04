@@ -1,5 +1,6 @@
 use aoc_lib::matrix::Grid;
 use common::{Answer, solution};
+use itertools::Itertools;
 use nd_vec::{Vec2, Vector, vector};
 
 solution!("Foggy Forest", 3);
@@ -37,11 +38,9 @@ fn part_b(input: &str) -> Answer {
     };
 
     let mut count = 0;
-    for &a in points.iter() {
-        for &b in points.iter() {
-            let vec = rotate_cw(b - a);
-            count += (vec != vector!(0, 0) && is_corner(a + vec) && is_corner(b + vec)) as u64;
-        }
+    for (&a, &b) in points.iter().cartesian_product(points.iter()) {
+        let vec = rotate_cw(b - a);
+        count += (vec != vector!(0, 0) && is_corner(a + vec) && is_corner(b + vec)) as u64;
     }
 
     (count / 4).into()

@@ -7,6 +7,7 @@ Thank you to [Eric Wastl](http://was.tl) for running this incredible yearly even
 - [Day 01: Dusty Shed](aoc_2026/src/day_01.rs)
 - [Day 02: Fulminating Farmland](aoc_2026/src/day_02.rs)
 - [Day 03: Foggy Forest](aoc_2026/src/day_03.rs)
+- [Day 04: Perilous Pier](aoc_2026/src/day_04.rs)
 <!-- MARKER -->
 
 
