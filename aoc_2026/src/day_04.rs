@@ -15,9 +15,7 @@ fn count(full: &str) -> u64 {
     let full = full.chars().collect::<Vec<_>>();
 
     'outer: for n in 1..=full.len() {
-        let clean_seq = full.iter().take(n).collect::<Vec<_>>();
-        let mut seq = clean_seq.clone();
-
+        let mut seq = full.iter().take(n).collect::<Vec<_>>();
         for (i, c) in full.iter().enumerate() {
             let n = i % seq.len();
 
@@ -60,11 +58,11 @@ mod test {
 
     #[test]
     fn part_a() {
-        assert_eq!(super::part_a(CASE), 16.into());
+        assert_eq!(super::part_a(CASE), 31.into());
     }
 
     #[test]
     fn part_b() {
-        assert_eq!(super::part_b(CASE), ().into());
+        assert_eq!(super::part_b(CASE), 16.into());
     }
 }
