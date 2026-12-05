@@ -12,18 +12,15 @@ fn part_b(input: &str) -> Answer {
 }
 
 fn count(full: &str) -> u64 {
-    let full = full.chars().collect::<Vec<_>>();
+    let full = full.as_bytes();
 
     'outer: for n in 1..=full.len() {
-        let mut seq = full.iter().take(n).collect::<Vec<_>>();
-        for (i, c) in full.iter().enumerate() {
-            let n = i % seq.len();
-
-            if *c == '?' {
-            } else if *seq[n] == '?' {
-                seq[n] = c;
-            } else if c == seq[n] {
+        let mut seq = full[..n].to_owned();
+        for (i, c) in full.iter().copied().enumerate() {
+            if c == b'?' || c == seq[i % n] {
                 continue;
+            } else if seq[i % n] == b'?' {
+                seq[i % n] = c;
             } else {
                 continue 'outer;
             }
