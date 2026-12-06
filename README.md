@@ -9,6 +9,7 @@ Thank you to [Eric Wastl](http://was.tl) for running this incredible yearly even
 - [Day 03: Foggy Forest](aoc_2026/src/day_03.rs)
 - [Day 04: Perilous Pier](aoc_2026/src/day_04.rs)
 - [Day 05: Rhythmic Factory](aoc_2026/src/day_05.rs)
+- [Day 06: Obscured Airfield](aoc_2026/src/day_06.rs)
 <!-- MARKER -->
 
 
