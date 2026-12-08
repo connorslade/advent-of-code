@@ -17,7 +17,43 @@ fn part_a(input: &str) -> Answer {
     format!("{},{}", shovel.x, shovel.y).into()
 }
 
-fn part_b(_input: &str) -> Answer {
+// ya i just used mathematica
+fn part_b(input: &str) -> Answer {
+    let locations = parse(input);
+
+    let mut eq = Vec::new();
+    let mut vars = HashSet::new();
+
+    for (ident, constraints) in locations.iter() {
+        vars.insert(ident);
+        for c in constraints.iter() {
+            match c {
+                Location::Literal(matrix) => {
+                    eq.push(format!("{ident}_x == {}", matrix.x));
+                    eq.push(format!("{ident}_y == {}", matrix.y));
+                }
+                Location::Delta(key, matrix) => {
+                    vars.insert(key);
+                    eq.push(format!("{ident}_x == {key}_x + {}", matrix.x));
+                    eq.push(format!("{ident}_y == {key}_y + {}", matrix.y));
+                }
+                Location::Midpoint(a, b) => {
+                    vars.insert(a);
+                    vars.insert(b);
+                    eq.push(format!("{ident}_x == ({a}_x + {b}_x)/2"));
+                    eq.push(format!("{ident}_y == ({a}_y + {b}_y)/2"));
+                }
+            }
+        }
+    }
+
+    let vars = (vars.iter())
+        .flat_map(|key| [format!("{key}_x"), format!("{key}_y")].into_iter())
+        .collect::<Vec<_>>()
+        .join(", ");
+
+    println!("FindInstance[{}, {{{vars}}}]", eq.join(" && "));
+
     ().into()
 }
 
